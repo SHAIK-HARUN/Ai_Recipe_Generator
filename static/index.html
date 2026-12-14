@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaik Harun AI - Smart Recipe Generator</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Generate delicious, customized recipes instantly using AI. Input your available ingredients, select cuisine and diet, and let Gemini cook up something special.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Vanilla CSS Link -->
+  <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+  <!-- Floating background particles -->
+  <div class="floating-ingredient particle-1">🥬</div>
+  <div class="floating-ingredient particle-2">🌶️</div>
+  <div class="floating-ingredient particle-3">🍅</div>
+  <div class="floating-ingredient particle-4">🍄</div>
+  <div class="floating-ingredient particle-5">🧅</div>
+  <div class="floating-ingredient particle-6">🥦</div>
+
+  <!-- Ambient background glow elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+        <span>Shaik Harun <span class="highlight">AI</span></span>
+      </div>
+      <p class="tagline">Turn your kitchen ingredients into gourmet meals using Gemini 3.5 Flash</p>
+    </header>
+
+    <main class="main-content">
+      <!-- Input Panel -->
+      <section class="card glass-panel input-card">
+        <!-- Hero Header Banner -->
+        <div class="card-hero-banner">
+          <div class="hero-overlay-content">
+            <div class="live-tag">
+              <span class="live-dot"></span> GEMINI POWERED
+            </div>
+            <h3>S H Kitchen AI</h3>
+            <p>Input ingredients and watch the magic boil in real-time</p>
+          </div>
+        </div>
+
+        <div class="card-header">
+          <span class="step-num">1</span>
+          <h2>Customize Your Meal</h2>
+        </div>
+
+        <form id="recipe-form" onsubmit="event.preventDefault();">
+          <!-- Ingredient Section -->
+          <div class="form-group">
+            <label for="ingredient-input">Ingredients you have</label>
+            <p class="input-hint">Type an ingredient and press Enter or Comma</p>
+            <div class="tags-input-container" id="tags-container">
+              <input type="text" id="ingredient-input" placeholder="e.g. potato, garlic, tomato..." autocomplete="off">
+            </div>
+            <div class="default-tags-wrapper">
+              <span class="hint-label">Quick Add:</span>
+              <button type="button" class="btn-quick-tag" data-val="potato">Potato 🥔</button>
+              <button type="button" class="btn-quick-tag" data-val="onion">Onion 🧅</button>
+              <button type="button" class="btn-quick-tag" data-val="tomato">Tomato 🍅</button>
+              <button type="button" class="btn-quick-tag" data-val="cheese">Cheese 🧀</button>
+              <button type="button" class="btn-quick-tag" data-val="garlic">Garlic 🧄</button>
+            </div>
+          </div>
+
+          <!-- Cuisine Selection -->
+          <div class="form-group">
+            <label>Cuisine Style</label>
+            <div class="cuisine-selector-grid">
+              <label class="cuisine-option">
+                <input type="radio" name="cuisine" value="Indian" checked>
+                <span class="cuisine-card">
+                  <span class="emoji">🍛</span>
+                  <span class="name">Indian</span>
+                </span>
+              </label>
+              <label class="cuisine-option">
+                <input type="radio" name="cuisine" value="Italian">
+                <span class="cuisine-card">
+                  <span class="emoji">🍕</span>
+                  <span class="name">Italian</span>
+                </span>
+              </label>
+              <label class="cuisine-option">
+                <input type="radio" name="cuisine" value="Mexican">
+                <span class="cuisine-card">
+                  <span class="emoji">🌮</span>
+                  <span class="name">Mexican</span>
+                </span>
+              </label>
+              <label class="cuisine-option">
+                <input type="radio" name="cuisine" value="Chinese">
+                <span class="cuisine-card">
+                  <span class="emoji">🍜</span>
+                  <span class="name">Chinese</span>
+                </span>
+              </label>
+              <label class="cuisine-option">
+                <input type="radio" name="cuisine" value="Continental">
+                <span class="cuisine-card">
+                  <span class="emoji">🍳</span>
+                  <span class="name">Continental</span>
+                </span>
+              </label>
+              <label class="cuisine-option">
+                <input type="radio" name="cuisine" value="Mediterranean">
+                <span class="cuisine-card">
+                  <span class="emoji">🥗</span>
+                  <span class="name">Mediterranean</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Diet Selection -->
+          <div class="form-group">
+            <label>Dietary Requirement</label>
+            <div class="diet-selector-grid">
+              <label class="diet-option">
+                <input type="radio" name="diet" value="Vegan" checked>
+                <span class="diet-card">Vegan 🌱</span>
+              </label>
+              <label class="diet-option">
+                <input type="radio" name="diet" value="Vegetarian">
+                <span class="diet-card">Vegetarian 🧀</span>
+              </label>
+              <label class="diet-option">
+                <input type="radio" name="diet" value="Keto">
+                <span class="diet-card">Keto 🥩</span>
+              </label>
+              <label class="diet-option">
+                <input type="radio" name="diet" value="Gluten-Free">
+                <span class="diet-card">Gluten-Free 🌾</span>
+              </label>
+              <label class="diet-option">
+                <input type="radio" name="diet" value="None">
+                <span class="diet-card">No Restriction 🍽️</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="form-actions">
+            <button type="button" id="btn-generate" class="btn-primary">
+              <span class="btn-text">Generate Recipes</span>
+              <span class="btn-spinner hidden">
+                <svg class="spinner-svg" viewBox="0 0 24 24">
+                  <circle class="path" cx="12" cy="12" r="10" fill="none" stroke-width="3"></circle>
+                </svg>
+              </span>
+            </button>
+            <button type="button" id="btn-clear" class="btn-secondary" title="Clear all ingredients and recipes">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Output Panel -->
+      <section class="output-section">
+        <div class="section-title-wrapper">
+          <span class="step-num">2</span>
+          <h2>Your Custom Recipes</h2>
+        </div>
+
+        <!-- Initial Placeholder State -->
+        <div class="placeholder-state" id="placeholder-box">
+          <div class="cooking-pot-animation">
+            <div class="steam steam-1"></div>
+            <div class="steam steam-2"></div>
+            <div class="steam steam-3"></div>
+            <div class="pot">
+              <div class="pot-lid"></div>
+              <div class="pot-body"></div>
+              <div class="pot-handle handle-l"></div>
+              <div class="pot-handle handle-r"></div>
+            </div>
+            <div class="fire">
+              <div class="flame flame-1"></div>
+              <div class="flame flame-2"></div>
+              <div class="flame flame-3"></div>
+            </div>
+          </div>
+          <h3>Awaiting Ingredients</h3>
+          <p>Fill out the options above and click "Generate Recipes" to cook up some magic.</p>
+        </div>
+
+        <!-- Loading / Skeleton State -->
+        <div class="loading-state hidden" id="loading-box">
+          <div class="skeleton-card">
+            <div class="skeleton-line title"></div>
+            <div class="skeleton-line body-1"></div>
+            <div class="skeleton-line body-2"></div>
+            <div class="skeleton-line body-3"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line title"></div>
+            <div class="skeleton-line body-1"></div>
+            <div class="skeleton-line body-2"></div>
+            <div class="skeleton-line body-3"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line title"></div>
+            <div class="skeleton-line body-1"></div>
+            <div class="skeleton-line body-2"></div>
+            <div class="skeleton-line body-3"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line title"></div>
+            <div class="skeleton-line body-1"></div>
+            <div class="skeleton-line body-2"></div>
+            <div class="skeleton-line body-3"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line title"></div>
+            <div class="skeleton-line body-1"></div>
+            <div class="skeleton-line body-2"></div>
+            <div class="skeleton-line body-3"></div>
+          </div>
+        </div>
+
+        <!-- Recipe Cards Output Container -->
+        <div class="recipes-container hidden" id="recipes-box">
+          <!-- Filled dynamically by JavaScript -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Powered by Google Gemini 3.5 Flash &bull; Built with HTML, CSS, and JS</p>
+    </footer>
+  </div>
+
+  <!-- Vanilla JS Link -->
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
